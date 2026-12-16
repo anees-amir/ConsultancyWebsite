@@ -121,18 +121,21 @@
           <div class="reveal">
             <span class="eyebrow">See it working</span>
             <h2>More fraud caught. No customer data shared.</h2>
-            <p style="margin-top:16px;font-size:18px;color:var(--muted)">We trained a fraud model across three simulated banks on 284,807 real card transactions. The federated model caught 86.5% of fraud, against 82&ndash;83% for each bank on its own, and within 0.4 points of pooling all the data.</p>
+            <p style="margin-top:16px;font-size:18px;color:var(--muted)">We trained a fraud model across three simulated banks on 284,807 real card transactions. Averaged over 20 random splits, the federated model caught 84.3% of fraud, against about 81% for a bank on its own, and matched pooling all the data.</p>
             <div class="stats compact" style="margin-top:28px">
-              <div class="stat"><strong>86.5%</strong><span>fraud caught</span></div>
-              <div class="stat"><strong>21%</strong><span>fewer frauds missed</span></div>
+              <div class="stat"><strong>84.3%</strong><span>fraud caught</span></div>
+              <div class="stat"><strong>18%</strong><span>fewer frauds missed</span></div>
               <div class="stat"><strong>0</strong><span>records shared</span></div>
             </div>
             <p style="margin-top:24px"><a href="fraud-detection-demo.html" class="text-link">See the worked example <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
           </div>
-          <div class="video-frame reveal">
-            <video controls muted playsinline preload="none" poster="images/fraud-demo-poster.jpg">
-              <source src="images/fraud-demo.mp4" type="video/mp4">
-            </video>
+          <div class="reveal">
+            <div class="video-frame">
+              <video controls muted playsinline preload="none" poster="images/fraud-demo-poster.jpg">
+                <source src="images/fraud-demo.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p class="video-caption">Walkthrough of a single run. Figures above are averaged over 20 random splits.</p>
           </div>
         </div>
       </div>

@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fraud Detection Demo | AI Privacy Consultancy</title>
-  <meta name="description" content="Worked example: a federated fraud model across three banks caught 86.5% of fraud, versus 82–83% for each bank alone, without sharing customer data.">
+  <meta name="description" content="Worked example: a federated fraud model across three banks caught 84.3% of fraud, versus about 81% for each bank alone, without sharing customer data.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aiprivacyconsultancy.com.au/fraud-detection-demo.html">
   <meta property="og:title" content="Fraud Detection Demo | AI Privacy Consultancy">
-  <meta property="og:description" content="Worked example: a federated fraud model across three banks caught 86.5% of fraud, versus 82–83% for each bank alone, without sharing customer data.">
+  <meta property="og:description" content="Worked example: a federated fraud model across three banks caught 84.3% of fraud, versus about 81% for each bank alone, without sharing customer data.">
   <meta property="og:image" content="https://aiprivacyconsultancy.com.au/images/og-fraud-demo.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
@@ -58,7 +58,7 @@
             <source src="images/fraud-demo.mp4" type="video/mp4">
           </video>
         </div>
-        <p class="video-caption">60-second walkthrough, no audio.</p>
+        <p class="video-caption">60-second walkthrough of a single run, no audio. The results below are averaged over 20 random splits.</p>
       </div>
     </section>
 
@@ -90,32 +90,32 @@
                 <tr><th>Model</th><td>Neural network, one hidden layer</td></tr>
                 <tr><th>Partitioning</th><td>Horizontal, with different fraud mixes per bank</td></tr>
                 <tr><th>Aggregation</th><td>FedAvg, 40 rounds</td></tr>
-                <tr><th>Evaluation</th><td>85,443 held-out transactions, averaged over 5 random splits</td></tr>
+                <tr><th>Evaluation</th><td>85,443 held-out transactions (148 frauds), averaged over 20 random splits</td></tr>
               </table>
             </div>
           </div>
 
           <h4 style="color:var(--ink);margin-bottom:6px">Fraud caught at the same false-alarm rate (0.1%)</h4>
-          <p class="note" style="margin-bottom:16px">Share of fraudulent transactions flagged when each model raises the same number of false alarms. Scale starts at 70%.</p>
+          <p class="note" style="margin-bottom:16px">Share of fraudulent transactions flagged when each model raises the same number of false alarms, averaged over 20 random splits. Scale starts at 70%. <a href="https://github.com/anees-amir/AIPrivacy_Repo/tree/main/FraudDetection" target="_blank" rel="noopener">Code and full results on GitHub</a>.</p>
           <div class="result-bars">
-            <div class="result-bar"><span>Bank A on its own</span><div class="track"><div class="fill" style="width:43.7%"></div><span class="value" style="left:43.7%">83.1%</span></div></div>
-            <div class="result-bar"><span>Bank B on its own</span><div class="track"><div class="fill" style="width:44%"></div><span class="value" style="left:44%">83.2%</span></div></div>
-            <div class="result-bar"><span>Bank C on its own</span><div class="track"><div class="fill" style="width:41%"></div><span class="value" style="left:41%">82.3%</span></div></div>
-            <div class="result-bar highlight"><span>Federated (no data shared)</span><div class="track"><div class="fill fed" style="width:55%"></div><span class="value" style="left:55%">86.5%</span></div></div>
-            <div class="result-bar"><span>Pooled data (not permitted)</span><div class="track"><div class="fill pooled" style="width:56.3%"></div><span class="value" style="left:56.3%">86.9%</span></div></div>
+            <div class="result-bar"><span>Bank A on its own</span><div class="track"><div class="fill" style="width:40.1%"></div><span class="value" style="left:40.1%">82.0%</span></div></div>
+            <div class="result-bar"><span>Bank B on its own</span><div class="track"><div class="fill" style="width:36.6%"></div><span class="value" style="left:36.6%">81.0%</span></div></div>
+            <div class="result-bar"><span>Bank C on its own</span><div class="track"><div class="fill" style="width:30.9%"></div><span class="value" style="left:30.9%">79.3%</span></div></div>
+            <div class="result-bar highlight"><span>Federated (no data shared)</span><div class="track"><div class="fill fed" style="width:47.6%"></div><span class="value" style="left:47.6%">84.3%</span></div></div>
+            <div class="result-bar"><span>Pooled data (not permitted)</span><div class="track"><div class="fill pooled" style="width:46.8%"></div><span class="value" style="left:46.8%">84.1%</span></div></div>
           </div>
 
           <div class="stats" style="margin-top:32px">
             <div class="stat"><strong>0</strong><span>customer records shared between banks</span></div>
-            <div class="stat"><strong>21%</strong><span>fewer frauds missed than a bank working on its own</span></div>
-            <div class="stat"><strong>0.4 pts</strong><span>from the result of pooling all data in one place</span></div>
+            <div class="stat"><strong>18%</strong><span>fewer frauds missed than a bank working on its own</span></div>
+            <div class="stat"><strong>20 / 20</strong><span>random splits where federated beat a bank on its own</span></div>
           </div>
         </article>
 
         <div class="grid-2 reveal">
           <div class="card">
             <h3>What this means for a bank</h3>
-            <p>Federated learning recovered almost all of the benefit of pooling data. The gain is largest for smaller institutions and for fraud types a bank has rarely seen, which is exactly where scams spread next.</p>
+            <p>Federated learning matched the result of pooling all the data, without moving any of it. The smallest bank, which sees the least fraud, gained most: 5 points, against about 2 for the largest.</p>
           </div>
           <div class="card">
             <h3>What it doesn't show</h3>
