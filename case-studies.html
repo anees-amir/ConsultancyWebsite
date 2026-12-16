@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=f26d4743">
+  <link rel="stylesheet" href="style.css?v=5968950c">
 </head>
 <body>
 
@@ -38,12 +38,28 @@
       <div class="container">
         <span class="eyebrow">Example engagements</span>
         <h1>What a federated project looks like.</h1>
-        <p class="lead">Two illustrative scenarios, one driven by regulation and one by sheer scale, showing how we would approach the work. Figures are representative of published results, not client outcomes.</p>
+        <p class="lead">A worked example on real public data, followed by two illustrative scenarios showing how we would approach larger engagements. Illustrative figures are representative of published results, not client outcomes.</p>
       </div>
     </section>
 
     <section style="padding-top:24px">
       <div class="container">
+
+        <article class="case reveal">
+          <div class="case-head">
+            <div class="chips"><span class="chip blue">Worked example with real data</span><span class="chip">Banking</span><span class="chip blue">Horizontal FL</span></div>
+            <h2>Fraud detection across three banks, with no data shared</h2>
+            <p>We trained a fraud model across three simulated banks on 284,807 real card transactions. The federated model caught 86.5% of fraud, against 82&ndash;83% for each bank on its own and 86.9% for pooled data.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>86.5%</strong><span>fraud caught at a 0.1% false-alarm rate</span></div>
+            <div class="stat"><strong>21%</strong><span>fewer frauds missed than a bank on its own</span></div>
+            <div class="stat"><strong>0</strong><span>customer records shared</span></div>
+          </div>
+          <div class="btn-row" style="margin-top:32px">
+            <a href="fraud-detection-demo.html" class="btn btn-primary">See the results and video <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </article>
 
         <article class="case reveal">
           <div class="case-head">

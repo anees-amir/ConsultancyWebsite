@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fraud Detection Demo | AI Privacy Consultancy</title>
+  <meta name="description" content="Worked example: a federated fraud model across three banks caught 86.5% of fraud, versus 82–83% for each bank alone, without sharing customer data.">
+  <link rel="icon" type="image/svg+xml" href="images/logo_title.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5968950c">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="nav-logo" aria-label="AI Privacy Consultancy home">
+        <img src="images/logo.svg" alt="AI Privacy Consultancy" width="182" height="70">
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="technologies.html">Technologies</a></li>
+        <li><a href="case-studies.html" class="active">Examples</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="btn btn-primary">Book a consultation</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Worked example &middot; Banking fraud</span>
+        <h1>Catching more fraud without sharing customer data.</h1>
+        <p class="lead">We trained a fraud model across three simulated banks on 284,807 real card transactions. No bank shared a single record, yet the shared model caught more fraud than any bank could on its own.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:8px">
+      <div class="container">
+        <div class="video-frame reveal">
+          <video controls muted playsinline preload="metadata" poster="images/fraud-demo-poster.jpg">
+            <source src="images/fraud-demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="video-caption">60-second walkthrough, no audio.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:24px">
+      <div class="container">
+
+        <article class="case reveal">
+          <div class="case-head">
+            <div class="chips"><span class="chip">Worked example</span><span class="chip">Banking</span><span class="chip blue">Horizontal FL</span></div>
+            <h2>Three banks, three kinds of fraud</h2>
+            <p>Fraud rarely stays at one institution. A scam that hits one bank today often hits another next month. Each bank only sees part of the picture, and privacy law, the Scams Prevention Framework and customer trust all rule out pooling transaction data.</p>
+          </div>
+          <div class="case-body">
+            <div>
+              <h4>The setup</h4>
+              <p>We split a public dataset of real (anonymised) card transactions across a large, a mid-size and a small bank. Each bank mostly sees one type of fraud, as happens in practice.</p>
+              <h4>How it works</h4>
+              <ol class="steps">
+                <li>A shared model is sent to each bank and trained on that bank's own data, inside its own systems.</li>
+                <li>Only the model updates are sent back and averaged (FedAvg). Transactions never leave the bank.</li>
+                <li>After 40 rounds, every bank uses the improved shared model.</li>
+              </ol>
+            </div>
+            <div>
+              <h4>Configuration</h4>
+              <table class="spec-table">
+                <tr><th>Data</th><td>ULB credit-card fraud dataset (284,807 transactions, 492 frauds)</td></tr>
+                <tr><th>Participants</th><td>3 banks: 55%, 30% and 15% of transactions</td></tr>
+                <tr><th>Model</th><td>Neural network, one hidden layer</td></tr>
+                <tr><th>Partitioning</th><td>Horizontal, with different fraud mixes per bank</td></tr>
+                <tr><th>Aggregation</th><td>FedAvg, 40 rounds</td></tr>
+                <tr><th>Evaluation</th><td>85,443 held-out transactions, averaged over 5 random splits</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <h4 style="color:var(--ink);margin-bottom:6px">Fraud caught at the same false-alarm rate (0.1%)</h4>
+          <p class="note" style="margin-bottom:16px">Share of fraudulent transactions flagged when each model raises the same number of false alarms. Scale starts at 70%.</p>
+          <div class="result-bars">
+            <div class="result-bar"><span>Bank A on its own</span><div class="track"><div class="fill" style="width:43.7%"></div><span class="value" style="left:43.7%">83.1%</span></div></div>
+            <div class="result-bar"><span>Bank B on its own</span><div class="track"><div class="fill" style="width:44%"></div><span class="value" style="left:44%">83.2%</span></div></div>
+            <div class="result-bar"><span>Bank C on its own</span><div class="track"><div class="fill" style="width:41%"></div><span class="value" style="left:41%">82.3%</span></div></div>
+            <div class="result-bar highlight"><span>Federated (no data shared)</span><div class="track"><div class="fill fed" style="width:55%"></div><span class="value" style="left:55%">86.5%</span></div></div>
+            <div class="result-bar"><span>Pooled data (not permitted)</span><div class="track"><div class="fill pooled" style="width:56.3%"></div><span class="value" style="left:56.3%">86.9%</span></div></div>
+          </div>
+
+          <div class="stats" style="margin-top:32px">
+            <div class="stat"><strong>0</strong><span>customer records shared between banks</span></div>
+            <div class="stat"><strong>21%</strong><span>fewer frauds missed than a bank working on its own</span></div>
+            <div class="stat"><strong>0.4 pts</strong><span>from the result of pooling all data in one place</span></div>
+          </div>
+        </article>
+
+        <div class="grid-2 reveal">
+          <div class="card">
+            <h3>What this means for a bank</h3>
+            <p>Federated learning recovered almost all of the benefit of pooling data. The gain is largest for smaller institutions and for fraud types a bank has rarely seen, which is exactly where scams spread next.</p>
+          </div>
+          <div class="card">
+            <h3>What it doesn't show</h3>
+            <p>This is a worked example on public data with a simulated split, not a client result. Real deployments add secure aggregation or differential privacy, different features at each bank and network setup between organisations. Our assessment covers each of these on your data.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Could this work on your data?</h2>
+          <p>Our Privacy-Safe AI Assessment gives you a clear, evidence-based answer in four weeks, at a fixed price.</p>
+          <div class="btn-row">
+            <a href="assessment.html" class="btn btn-light">See the assessment <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/logo_footer.svg" alt="AI Privacy Consultancy" width="182" height="70">
+          <p>Federated learning and privacy-preserving AI, designed for real-world deployment.</p>
+          <div class="social">
+            <a href="https://www.linkedin.com/company/aiprivacyconsultancy/about/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/people/AIPrivacyConsultancy/61576410366729/" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.53l.38-2.93H13.5V8.7c0-.85.24-1.43 1.45-1.43h1.55V4.65a20.6 20.6 0 0 0-2.26-.12c-2.24 0-3.77 1.37-3.77 3.88v2.16H7.94v2.93h2.53V21h3.03z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="technologies.html">Technologies</a></li>
+            <li><a href="case-studies.html">Examples</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Book a consultation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
+              <a href="mailto:support@aiprivacyconsultancy.com.au">support@aiprivacyconsultancy.com.au</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+61469745854">+61 469 745 854</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <span>Canberra, Australia</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+              <span>ABN 71 374 034 233</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 AI Privacy Consultancy. All rights reserved.</span>
+        <nav aria-label="Legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js?v=51b1863f"></script>
+
+</body>
+</html>
