@@ -4,12 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Example Engagements | AI Privacy Consultancy</title>
-  <meta name="description" content="Illustrative examples of how federated learning can enable cross-institution fraud detection and petabyte-scale image classification without moving raw data.">
+  <meta name="description" content="A worked federated fraud detection example on real transaction data, and an illustrative petabyte-scale image classification scenario.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aiprivacyconsultancy.com.au/case-studies.html">
+  <meta property="og:title" content="Example Engagements | AI Privacy Consultancy">
+  <meta property="og:description" content="A worked federated fraud detection example on real transaction data, and an illustrative petabyte-scale image classification scenario.">
+  <meta property="og:image" content="https://aiprivacyconsultancy.com.au/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://aiprivacyconsultancy.com.au/case-studies.html">
   <link rel="icon" type="image/svg+xml" href="images/logo_title.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5968950c">
+  <link rel="stylesheet" href="style.css?v=abbf1d2b">
 </head>
 <body>
 
@@ -38,7 +47,7 @@
       <div class="container">
         <span class="eyebrow">Example engagements</span>
         <h1>What a federated project looks like.</h1>
-        <p class="lead">A worked example on real public data, followed by two illustrative scenarios showing how we would approach larger engagements. Illustrative figures are representative of published results, not client outcomes.</p>
+        <p class="lead">A worked example on real public data, followed by an illustrative scenario showing how we would approach a larger engagement. Illustrative figures are representative of published results, not client outcomes.</p>
       </div>
     </section>
 
@@ -58,41 +67,6 @@
           </div>
           <div class="btn-row" style="margin-top:32px">
             <a href="fraud-detection-demo.html" class="btn btn-primary">See the results and video <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </article>
-
-        <article class="case reveal">
-          <div class="case-head">
-            <div class="chips"><span class="chip">Illustrative</span><span class="chip">Banking</span><span class="chip blue">Combined FL</span></div>
-            <h2>Cross-institution fraud detection across four organisations</h2>
-            <p>Suppose a retail bank, corporate bank, credit bureau and digital bank want a shared fraud model. Their customers partly overlap, each holds different features, and only two have fraud labels.</p>
-          </div>
-          <div class="case-body">
-            <div>
-              <h4>The challenge</h4>
-              <p>Banking regulation rules out pooling customer data, even in encrypted form, yet much fraud spans institutions.</p>
-              <h4>How it would work</h4>
-              <ol class="steps">
-              <li>Private set intersection aligned shared customers without revealing their IDs.</li>
-              <li>40 federated rounds, with differential-privacy noise added before every upload.</li>
-              <li>Each institution validated the global model on its own held-out data.</li>
-              </ol>
-            </div>
-            <div>
-              <h4>Configuration</h4>
-              <table class="spec-table">
-                <tr><th>Model</th><td>4-layer neural network</td></tr>
-                <tr><th>Partitioning</th><td>Combined</td></tr>
-                <tr><th>Privacy</th><td>Differential privacy (&epsilon; = 0.8)</td></tr>
-                <tr><th>Aggregation</th><td>FedAvg</td></tr>
-                <tr><th>Framework</th><td>Flower</td></tr>
-              </table>
-            </div>
-          </div>
-          <div class="stats">
-          <div class="stat"><strong>+34%</strong><span>fraud detection rate vs each institution's own model</span></div>
-          <div class="stat"><strong>&minus;41%</strong><span>false positives: fewer legitimate transactions flagged</span></div>
-          <div class="stat"><strong>0</strong><span>raw records shared between institutions</span></div>
           </div>
         </article>
 

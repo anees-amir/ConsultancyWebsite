@@ -695,3 +695,10 @@ section { padding: 96px 0; }
 @media (max-width: 640px) {
   .result-bar { grid-template-columns: 1fr; gap: 6px; }
 }
+
+@media (max-width: 640px) {
+  .stats.compact { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stats.compact .stat { padding: 16px 12px; }
+  .stats.compact .stat strong { font-size: 24px; }
+  .stats.compact .stat span { font-size: 13px; }
+}

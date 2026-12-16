@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aiprivacyconsultancy.com.au/sitemap.xml
